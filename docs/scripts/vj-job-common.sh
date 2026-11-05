@@ -110,6 +110,9 @@ vj_job_stop() {
     youtube-vj)
       vj_print_summary "$job" "${VJ_CACHE}/vj-batch.log" "YouTube VJ batch"
       ;;
+    youtube-vj-audio)
+      vj_print_summary "$job" "${VJ_CACHE}/vj-batch-audio.log" "YouTube VJ batch (with audio)"
+      ;;
     convert-vj)
       vj_print_summary "$job" "${VJ_CACHE}/convert-vj.log" "Local VJ convert"
       ;;
@@ -254,7 +257,7 @@ vj_cleanup_cache_scrap() {
   local logfile="${1:-}" cache="$VJ_CACHE" f removed=0 pf pid
   [[ -d "$cache" ]] || return 0
 
-  for pf in "$cache"/youtube-vj.pid "$cache"/convert-vj.pid "$cache"/convert-vj-splits.pid; do
+  for pf in "$cache"/youtube-vj.pid "$cache"/youtube-vj-audio.pid "$cache"/convert-vj.pid "$cache"/convert-vj-splits.pid; do
     [[ -f "$pf" ]] || continue
     pid=$(tr -d '[:space:]' <"$pf" 2>/dev/null || true)
     if [[ -n "$pid" && "$pid" != "$$" ]] && kill -0 "$pid" 2>/dev/null; then

@@ -7,18 +7,25 @@ Run everything from the **repo root** (`youtube_grabber/`).
 | Command                                      | Action                                                   |
 | -------------------------------------------- | -------------------------------------------------------- |
 | `make youtube-vj` or `make youtube-vj-start` | Download & encode queue (quiet; use status for progress) |
+| `make youtube-vj-audio` or `make youtube-vj-audio-start` | Same queue, **keeps audio** (AAC in MP4) |
 | `make youtube-vj-status`                     | Running? progress %, current URL, log tail               |
 | `make youtube-vj-stop`                       | Stop immediately (kills current encode)                  |
 | `make youtube-vj-stop-next`                  | Finish **current** item, then stop                       |
 | `make youtube-vj-restart-next`               | Stop after current item, wait, then **start** (reload scripts) |
+| `make youtube-vj-audio-status`               | Same as status, for the audio batch                      |
+| `make youtube-vj-audio-stop`                 | Stop audio batch immediately                             |
+| `make youtube-vj-audio-stop-next`            | Finish current item, then stop audio batch               |
+| `make youtube-vj-audio-restart-next`         | Restart audio batch after current item (after `git pull`) |
 
 - **Output:** `/Volumes/Elephant/VJ/YouTube/<group>/`
 - **Names:** `Short_Title_VIDEO_ID_1280x720_vj.mp4` (ASCII, underscores). Rename an existing library: `docs/scripts/vj-rename-youtube-library.sh`. Refresh paths in the done list: `docs/scripts/vj-sync-done-paths.sh`.
-- **Log:** `~/.cache/yt-dlp/vj-batch.log`
-- **State:** `~/.cache/yt-dlp/youtube-vj.{pid,state}`
+- **Log:** `~/.cache/yt-dlp/vj-batch.log` (audio batch: `vj-batch-audio.log`)
+- **State:** `~/.cache/yt-dlp/youtube-vj.{pid,state}` (audio: `youtube-vj-audio.{pid,state}`)
 - **Details:** [docs/instructions/vj_download_instructions.md](docs/instructions/vj_download_instructions.md)
 
-Safe to re-run; skips files already on disk. Only **one** `make youtube-vj` at a time. **Starts in the background**—the terminal prompt returns right away (no log streaming). Use `make youtube-vj-status` or `tail -f` on the log file. Summary is written to the log when the job finishes (or after `-stop`).
+Safe to re-run; skips files already on disk. Only **one** `make youtube-vj` at a time (same for `make youtube-vj-audio`). **Starts in the background**—the terminal prompt returns right away (no log streaming). Use `make youtube-vj-status` or `tail -f` on the log file. Summary is written to the log when the job finishes (or after `-stop`).
+
+**Silent vs audio:** Same output folder and filenames. A file encoded without audio is re-encoded when you run the audio batch (and vice versa). Do not run both batches on the same clip at the same time.
 
 ## Local file convert
 
@@ -88,7 +95,7 @@ Tunables: `docs/scripts/vj-limits.sh` (copied to `~/.config/yt-dlp/vj-limits.sh`
 ## Tips
 
 - **CPU:** One encode at a time is easiest on the iMac; avoid two heavy jobs together.
-- **OK together:** `make youtube-vj` while `make convert-vj` is fine if load is acceptable; never two `youtube-vj` runs. `make convert-vj-splits` is a stream copy (lighter than an encode) and can run beside them; still only one splits job at a time.
+- **OK together:** `make youtube-vj` while `make convert-vj` is fine if load is acceptable; never two `youtube-vj` runs (never two `youtube-vj-audio` either). Avoid running `youtube-vj` and `youtube-vj-audio` on the same clip at once. `make convert-vj-splits` is a stream copy (lighter than an encode) and can run beside them; still only one splits job at a time.
 - **After `git pull`:** `make youtube-vj-restart-next` or `make convert-vj-restart-next` reloads scripts without killing a long encode mid-file.
 - **Progress %** = items done in the **current** run (not ffmpeg % inside one long file). For splits, one item is one clip.
 - **Cache:** When a job finishes with **Result: completed** and no `FAIL` lines in the log, leftover media in `~/.cache/yt-dlp` (yt-dlp temps, encode `.mp4`s) is removed; logs, state, and split markers stay.
@@ -97,6 +104,6 @@ Tunables: `docs/scripts/vj-limits.sh` (copied to `~/.config/yt-dlp/vj-limits.sh`
 
 ## Output spec (youtube-vj and convert-vj)
 
-1280×720, 16:9 pad, H.264 MP4, no audio, ≤24 fps — same as `~/.config/yt-dlp/vj-720.sh`.
+1280×720, 16:9 pad, H.264 MP4, ≤24 fps — same as `~/.config/yt-dlp/vj-720.sh`. **No audio** unless you use `make youtube-vj-audio` (`vj-720-audio.sh`, AAC stereo).
 
 `make convert-vj-splits` does not use this spec. It copies the source file as-is into clips (55s, or the length in the command name).

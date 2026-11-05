@@ -11,15 +11,40 @@ source "${SCRIPT_DIR}/vj-filename.sh"
 source "${SCRIPT_DIR}/vj-paths.sh"
 
 BASE="${VJ_YOUTUBE}"
-LOG="${VJ_CACHE}/vj-batch.log"
+VJ_WITH_AUDIO="${VJ_WITH_AUDIO:-0}"
+if [[ "$VJ_WITH_AUDIO" == "1" ]]; then
+  JOB=youtube-vj-audio
+  LOG="${VJ_CACHE}/vj-batch-audio.log"
+  VJ_ENCODE="${HOME}/.config/yt-dlp/vj-720-audio.sh"
+else
+  JOB=youtube-vj
+  LOG="${VJ_CACHE}/vj-batch.log"
+  VJ_ENCODE="${HOME}/.config/yt-dlp/vj-720.sh"
+fi
 REPO=$(cd "${SCRIPT_DIR}/../.." && pwd)
-JOB=youtube-vj
 TODO="${REPO}/docs/1_youtube_links_to_download.md"
 DONE="${REPO}/docs/2_youtube_links_done.md"
 
 mkdir -p "${HOME}/.cache/yt-dlp"
 
 log() { vj_log "$LOG" "$@"; }
+
+# Explicit flags (not ~/.config/yt-dlp/config) so silent and audio batches do not clash.
+ytdlp_vj_download() {
+  local -a fmt exec_hook
+  if [[ "$VJ_WITH_AUDIO" == "1" ]]; then
+    fmt=(-f "bv*+ba/b" --merge-output-format mp4)
+  else
+    fmt=(-f "bv/b")
+  fi
+  exec_hook=(--exec "after_move:${VJ_ENCODE} %(filepath)q %(id)q %(title)q")
+  yt-dlp --ignore-config \
+    --paths "temp:${VJ_CACHE}" \
+    "${fmt[@]}" \
+    -S "res:720,fps~24" \
+    "${exec_hook[@]}" \
+    "$@"
+}
 
 short_title() {
   yt-dlp --ignore-config --print "%(title)s" --no-download "$1" 2>/dev/null | head -c 120
@@ -36,7 +61,11 @@ is_valid_vj_output() {
   h=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$f" 2>/dev/null) || return 1
   vcodec=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$f" 2>/dev/null) || return 1
   audio_n=$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$f" 2>/dev/null | wc -l | tr -d ' ')
-  [[ "$w" == "1280" && "$h" == "720" && "$vcodec" == "h264" && "$audio_n" == "0" ]]
+  if [[ "$VJ_WITH_AUDIO" == "1" ]]; then
+    [[ "$w" == "1280" && "$h" == "720" && "$vcodec" == "h264" && "$audio_n" -ge 1 ]]
+  else
+    [[ "$w" == "1280" && "$h" == "720" && "$vcodec" == "h264" && "$audio_n" == "0" ]]
+  fi
 }
 
 file_meta() {
@@ -117,7 +146,7 @@ download_one() {
   if [[ -n "$outfile" ]]; then
     log "RE-ENCODE incomplete VJ file [$group] id=$id"
     title=$(short_title "$url")
-    "${HOME}/.config/yt-dlp/vj-720.sh" "$outfile" "$id" "$title" || {
+    "$VJ_ENCODE" "$outfile" "$id" "$title" || {
       log "FAIL re-encode [$group] $url"
       download_one_return 1
     }
@@ -140,12 +169,12 @@ download_one() {
   vj_state_set "$JOB" PHASE "downloading"
   log "START [$group] $url ${sections:+(sections $sections)}"
   if [[ -n "$sections" ]]; then
-    if ! yt-dlp --download-sections "$sections" --force-keyframes-at-cuts \
+    if ! ytdlp_vj_download --download-sections "$sections" --force-keyframes-at-cuts \
       -P "$BASE/$group" "$url" >>"$LOG" 2>&1; then
       log "FAIL [$group] $url"
       download_one_return 1
     fi
-  elif ! yt-dlp -P "$BASE/$group" "$url" >>"$LOG" 2>&1; then
+  elif ! ytdlp_vj_download -P "$BASE/$group" "$url" >>"$LOG" 2>&1; then
     log "FAIL [$group] $url"
     download_one_return 1
   fi
@@ -224,9 +253,17 @@ main() {
 
   : >"$LOG"
   if [[ "${VJ_BACKGROUND:-}" != "1" ]]; then
-    vj_print_job_banner "YouTube VJ batch" "make youtube-vj-status" "$LOG"
+    if [[ "$VJ_WITH_AUDIO" == "1" ]]; then
+      vj_print_job_banner "YouTube VJ batch (with audio)" "make youtube-vj-audio-status" "$LOG"
+    else
+      vj_print_job_banner "YouTube VJ batch" "make youtube-vj-status" "$LOG"
+    fi
   fi
-  log "VJ batch download started (${total} items from ${TODO})"
+  if [[ "$VJ_WITH_AUDIO" == "1" ]]; then
+    log "VJ batch download started with audio (${total} items from ${TODO})"
+  else
+    log "VJ batch download started (${total} items from ${TODO})"
+  fi
 
   for line in "${queue_lines[@]}"; do
     [[ -n "$line" ]] || continue
@@ -245,7 +282,11 @@ main() {
   vj_state_set "$JOB" PHASE "finished"
   vj_state_set "$JOB" CURRENT ""
   log "VJ batch download finished"
-  vj_print_summary "$JOB" "$LOG" "YouTube VJ batch"
+  if [[ "$VJ_WITH_AUDIO" == "1" ]]; then
+    vj_print_summary "$JOB" "$LOG" "YouTube VJ batch (with audio)"
+  else
+    vj_print_summary "$JOB" "$LOG" "YouTube VJ batch"
+  fi
 }
 
 main "$@"

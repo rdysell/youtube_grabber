@@ -24,23 +24,28 @@ From the **repo root**:
 
 | Command | Action |
 |---------|--------|
-| `make youtube-vj` | Run batch download |
+| `make youtube-vj` | Run batch download (video only, no audio) |
+| `make youtube-vj-audio` | Same queue; download **video + audio**, encode to AAC in MP4 |
 | `make youtube-vj-status` | Running? progress %, current item, log tail |
+| `make youtube-vj-audio-status` | Status for the audio batch |
 | `make youtube-vj-stop` | Stop immediately |
+| `make youtube-vj-audio-stop` | Stop audio batch immediately |
 | `make youtube-vj-stop-next` | Finish current item, then stop |
+| `make youtube-vj-audio-stop-next` | Finish current item, then stop audio batch |
 | `make youtube-vj-restart-next` | Stop after current item, wait, then start again (use after `git pull`) |
+| `make youtube-vj-audio-restart-next` | Same for the audio batch |
 
 ```sh
 make youtube-vj
 ```
 
-Scripts live in `docs/scripts/`. State: `~/.cache/yt-dlp/youtube-vj.{pid,state}`.
+Scripts live in `docs/scripts/`. State: `~/.cache/yt-dlp/youtube-vj.{pid,state}` (audio job: `youtube-vj-audio.{pid,state}`).
 
-- Uses `~/.config/yt-dlp/config` and post-encode `~/.config/yt-dlp/vj-720.sh`
+- Batch downloads use explicit yt-dlp flags in `vj-download-all.sh` (not your global `~/.config/yt-dlp/config`, so silent and audio jobs do not interfere). Post-encode: `~/.config/yt-dlp/vj-720.sh` or `vj-720-audio.sh`
 - Short section clips first, then shorter full videos, then long sources
 - Skips files already present (by YouTube id in the filename)
 - Updates the two queue docs after each success
-- Log: `~/.cache/yt-dlp/vj-batch.log`
+- Log: `~/.cache/yt-dlp/vj-batch.log` (audio: `vj-batch-audio.log`)
 
 Safe to re-run if the Mac sleeps or the job stops.
 
@@ -49,7 +54,7 @@ Safe to re-run if the Mac sleeps or the job stops.
 | Setting | Value |
 |---------|--------|
 | Resolution | **1280×720**, 16:9 (letterbox pad, no stretch) |
-| Codec | **H.264** MP4, **no audio** |
+| Codec | **H.264** MP4; **no audio** (`make youtube-vj`) or **AAC stereo** (`make youtube-vj-audio`) |
 | Frame rate | **≤24 fps** (15 fps sources stay 15; 30/60 → 24) |
 | Length | **Full video** unless the queue asks for a section (trim to 6–10 s loops in Fosfora later) |
 

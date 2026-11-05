@@ -31,14 +31,12 @@
   - Path: `/Volumes/Elephant/VJ/YouTube/Fireplace/4K_Campfire_by_a_Melting_River_at_32_F_0_C_Calm_Winter_Night_Amb_p-zQ5YD7wDc_1280x720_vj.mp4`
   - duration=10.010000 size=2,1MiB
 
-
 # Animals
 
 - **Slumber Giants: The Winter Secrets of Bear Hibernation 🐻**
   - URL: https://youtu.be/ak_Gk83ewLY
   - Path: `/Volumes/Elephant/VJ/YouTube/Animals/Slumber_Giants_The_Winter_Secrets_of_Bear_Hibernation_ak_Gk83ewLY_1280x720_vj.mp4`
   - duration=170.625000 size=68MiB
-
 
 # Space,Universe and stars
 
@@ -47,14 +45,12 @@
   - Path: `/Volumes/Elephant/VJ/YouTube/Space,Universe and stars/NOX_ATACAMA_III_8K60_7kdJbeM6Ql4_1280x720_vj.mp4`
   - duration=326.958333 size=154MiB
 
-
 # Arty
 
 - **Light Is Calling (HD)**
   - URL: https://youtu.be/yx0HzBiaVn4
   - Path: `/Volumes/Elephant/VJ/YouTube/Arty/Light_Is_Calling_HD_yx0HzBiaVn4_1280x720_vj.mp4`
   - duration=492.739130 size=251MiB
-
 
 # Abstract fluids
 
@@ -63,7 +59,6 @@
   - Path: `/Volumes/Elephant/VJ/YouTube/Abstract fluids/1_Hour_of_Natural_Patterns_Ferns_Agate_Sea_Fans_River_Deltas_Rel_y8ONlczgiXA_1280x720_vj.mp4`
   - duration=3606.000000 size=2,8GiB
 
-
 # Abstract tunnels
 
 - **4K Multiverse Travel with Calming Music! 1 Hour Fractals Screensaver! Relaxing Video for Meditation**
@@ -71,14 +66,12 @@
   - Path: `/Volumes/Elephant/VJ/YouTube/Abstract tunnels/4K_Multiverse_Travel_with_Calming_Music_1_Hour_Fractals_Screensa_QxzU3FBy57k_1280x720_vj.mp4`
   - duration=3662.041667 size=5,7GiB
 
-
 # Aurora
 
 - **Watch The Aurora Borealis & The Northern Lights in 4K Video Ultra HD with Relaxing Music**
   - URL: https://youtu.be/miqbNFmbN2Q
   - Path: `/Volumes/Elephant/VJ/YouTube/Aurora/Watch_The_Aurora_Borealis_The_Northern_Lights_clips/Watch_The_Aurora_Borealis_The_Northern_Lights_in_4K_Video_Ultra_miqbNFmbN2Q_01-07-51_to_01-08-51.mp4`
   - duration=10825.333333 size=2.0GiB
-
 
 # Flying in the clouds
 
@@ -97,7 +90,7 @@
   - Path: `/Volumes/Elephant/VJ/YouTube/Abstract fluids/Abstract_Ink_Smoke_Background_Video_No_Sound_4K_UHD_Abstract_Liq_X5U86C4aXEc_1280x720_vj.mp4`
   - duration=32400.000000 size=7.7GiB
 
-- ****
+- ***
   - URL: https://youtu.be/7kdJbeM6Ql4
   - Path: `/Volumes/Elephant/VJ/YouTube/Space,Universe and stars/NOX_ATACAMA_III_8K60_7kdJbeM6Ql4_1280x720_vj.mp4`
   - duration=326.958333 size=154MiB
@@ -136,7 +129,6 @@
   - URL: https://youtu.be/ztVV54sPOns?si=Wjf-5stnNlWTR1tw
   - Path: `/Volumes/Elephant/VJ/YouTube/Space,Universe and stars/Travel_the_Universe_While_Relaxation_Space_Ambient_Music_ztVV54sPOns_1280x720_vj.mp4`
   - duration=10591.791667 size=2.0GiB
-
 
 # Dancing people
 
@@ -180,8 +172,25 @@
   - Path: `/Volumes/Elephant/VJ/YouTube/Dancing people/Live_Ecstatic_Dance_-_Janax_Pacha_Agape_Zoe_Festival_0_R6MR9ZQDo_1280x720_vj.mp4`
   - duration=7561.208333 size=3.3GiB
 
-- **Ecstatic Dance - Short Documentary  (Subtitles Available)**
+- **Ecstatic Dance - Short Documentary (Subtitles Available)**
   - URL: https://youtu.be/lY41coxPKuY?si=Z9nF1AQU42DGo3s9
   - Path: `/Volumes/Elephant/VJ/YouTube/Dancing people/Ecstatic_Dance_-_Short_Documentary_Subtitles_Available_lY41coxPKuY_1280x720_vj.mp4`
   - duration=746.666667 size=316MiB
+
+# Misc
+
+- **Mukunda Madhava**
+  - URL: https://youtu.be/6pP8Op1gLQw
+  - Path: `/Volumes/Elephant/VJ/YouTube/Misc/Mukunda_Madhava_6pP8Op1gLQw_1280x720_vj.mp4`
+  - duration=595.574000 size=111MiB
+
+- **Priya Radhe**
+  - URL: https://youtu.be/hfYvBRhuS-U?is=31lVBYLOR-iYumFW
+  - Path: `/Volumes/Elephant/VJ/YouTube/Misc/Priya_Radhe_hfYvBRhuS-U_1280x720_vj.mp4`
+  - duration=884.958912 size=241MiB
+
+- **Ellen Molnia - Ave Maria**
+  - URL: https://youtu.be/u98_q4Px2HA?is=HSV-1c4YdmArX1qi
+  - Path: `/Volumes/Elephant/VJ/YouTube/Misc/Ellen_Molnia_-_Ave_Maria_u98_q4Px2HA_1280x720_vj.mp4`
+  - duration=157.934000 size=42MiB
 

@@ -21,6 +21,7 @@ shift 3
 label_for_job() {
   case "$1" in
     youtube-vj) echo "YouTube VJ batch" ;;
+    youtube-vj-audio) echo "YouTube VJ batch (with audio)" ;;
     convert-vj) echo "Local VJ convert" ;;
     *) echo "$1" ;;
   esac
