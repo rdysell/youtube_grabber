@@ -16,13 +16,9 @@ Prefix the whole URL line with `#` to skip it. Other times are ignored and the f
 # Jul och Vinter Sverige
 
 45 sec loop, start from 3:00:00 to 3:02:00.
-https://www.youtube.com/watch?v=d8hvCsgKtbY
 
 Full length from 1:11:43 to 1:13:36
-https://www.youtube.com/watch?v=d7C2_rX2tcY
 
 From 4:00 to 5:00
-https://www.youtube.com/watch?v=JrL80QkiPGM
 
 From 4:00 to 8:00
-https://www.youtube.com/watch?v=lkabI_hgS_M

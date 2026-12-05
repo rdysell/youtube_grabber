@@ -193,3 +193,26 @@
   - URL: https://youtu.be/u98_q4Px2HA?is=HSV-1c4YdmArX1qi
   - Path: `/Users/dysell/Library/Mobile Documents/com~apple~CloudDocs/VJ/YouTube/Misc/Ellen_Molnia_-_Ave_Maria_u98_q4Px2HA_1280x720_vj.mp4`
   - duration=157.934000 size=42MiB
+
+# Jul och Vinter Sverige
+
+- **Misty Winter River in Sweden | 10h Calm Nature Ambience for Sleep & Relaxation**
+  - URL: https://www.youtube.com/watch?v=d8hvCsgKtbY
+  - Path: `/Volumes/Elephant/VJ/YouTube/Jul och Vinter Sverige/Misty_Winter_River_in_Sweden_10h_Calm_Nature_Ambience_for_Sleep_d8hvCsgKtbY_1280x720_vj.mp4`
+  - duration=36001.875000 size=14GiB
+
+- **Sweden 4K | Christmas Winter Magic of Snowy Nordic Villages, Frozen Lakes and Northern Lights**
+  - URL: https://www.youtube.com/watch?v=d7C2_rX2tcY
+  - Path: `/Volumes/Elephant/VJ/YouTube/Jul och Vinter Sverige/Sweden_4K_Christmas_Winter_Magic_of_Snowy_Nordic_Villages_Frozen_d7C2_rX2tcY_1280x720_vj.mp4`
+  - duration=42898.333008 size=24GiB
+
+- **A Snowy Night in Gammelstad | 24 Minutes of Swedish Winter**
+  - URL: https://www.youtube.com/watch?v=JrL80QkiPGM
+  - Path: `/Volumes/Elephant/VJ/YouTube/Jul och Vinter Sverige/A_Snowy_Night_in_Gammelstad_24_Minutes_of_Swedish_Winter_JrL80QkiPGM_1280x720_vj.mp4`
+  - duration=1440.000000 size=132MiB
+
+- **Listen to the sound of campfire in Arctic nature, with the extra light from a hurricane lantern**
+  - URL: https://www.youtube.com/watch?v=lkabI_hgS_M
+  - Path: `/Volumes/Elephant/VJ/YouTube/Jul och Vinter Sverige/Listen_to_the_sound_of_campfire_in_Arctic_nature_with_the_extra_lkabI_hgS_M_1280x720_vj.mp4`
+  - duration=5989.583333 size=619MiB
+
