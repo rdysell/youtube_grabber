@@ -4,20 +4,20 @@ Run everything from the **repo root** (`youtube_grabber/`).
 
 ## YouTube queue
 
-| Command                                      | Action                                                   |
-| -------------------------------------------- | -------------------------------------------------------- |
-| `make youtube-vj` or `make youtube-vj-start` | Download & encode queue (quiet; use status for progress) |
-| `make youtube-vj-audio` or `make youtube-vj-audio-start` | Same queue, **keeps audio** (AAC in MP4) |
-| `make youtube-vj-status`                     | Running? progress %, current URL, log tail               |
-| `make youtube-vj-stop`                       | Stop immediately (kills current encode)                  |
-| `make youtube-vj-stop-next`                  | Finish **current** item, then stop                       |
-| `make youtube-vj-restart-next`               | Stop after current item, wait, then **start** (reload scripts) |
-| `make youtube-vj-audio-status`               | Same as status, for the audio batch                      |
-| `make youtube-vj-audio-stop`                 | Stop audio batch immediately                             |
-| `make youtube-vj-audio-stop-next`            | Finish current item, then stop audio batch               |
-| `make youtube-vj-audio-restart-next`         | Restart audio batch after current item (after `git pull`) |
+| Command                                                  | Action                                                         |
+| -------------------------------------------------------- | -------------------------------------------------------------- |
+| `make youtube-vj` or `make youtube-vj-start`             | Download & encode queue (quiet; use status for progress)       |
+| `make youtube-vj-audio` or `make youtube-vj-audio-start` | Same queue, **keeps audio** (AAC in MP4)                       |
+| `make youtube-vj-status`                                 | Running? progress %, current URL, log tail                     |
+| `make youtube-vj-stop`                                   | Stop immediately (kills current encode)                        |
+| `make youtube-vj-stop-next`                              | Finish **current** item, then stop                             |
+| `make youtube-vj-restart-next`                           | Stop after current item, wait, then **start** (reload scripts) |
+| `make youtube-vj-audio-status`                           | Same as status, for the audio batch                            |
+| `make youtube-vj-audio-stop`                             | Stop audio batch immediately                                   |
+| `make youtube-vj-audio-stop-next`                        | Finish current item, then stop audio batch                     |
+| `make youtube-vj-audio-restart-next`                     | Restart audio batch after current item (after `git pull`)      |
 
-- **Output:** `/Volumes/Elephant/VJ/YouTube/<group>/`
+- **Output:** `/Users/dysell/Library/Mobile Documents/com~apple~CloudDocs/VJ/YouTube/<group>/`
 - **Names:** `Short_Title_VIDEO_ID_1280x720_vj.mp4` (ASCII, underscores). Rename an existing library: `docs/scripts/vj-rename-youtube-library.sh`. Refresh paths in the done list: `docs/scripts/vj-sync-done-paths.sh`.
 - **Log:** `~/.cache/yt-dlp/vj-batch.log` (audio batch: `vj-batch-audio.log`)
 - **State:** `~/.cache/yt-dlp/youtube-vj.{pid,state}` (audio: `youtube-vj-audio.{pid,state}`)
@@ -29,19 +29,19 @@ Safe to re-run; skips files already on disk. Only **one** `make youtube-vj` at a
 
 ## Local file convert
 
-| Command                                      | Action                                                  |
-| -------------------------------------------- | ------------------------------------------------------- |
-| `make convert-vj` or `make convert-vj-start` | Convert inbox → VJ MP4 (quiet; use status for progress) |
-| `make convert-vj-status`                     | Running? progress %, current file, log tail             |
-| `make convert-vj-stop`                       | Stop immediately                                        |
-| `make convert-vj-stop-next`                  | Finish **current** file, then stop                      |
+| Command                                      | Action                                                         |
+| -------------------------------------------- | -------------------------------------------------------------- |
+| `make convert-vj` or `make convert-vj-start` | Convert inbox → VJ MP4 (quiet; use status for progress)        |
+| `make convert-vj-status`                     | Running? progress %, current file, log tail                    |
+| `make convert-vj-stop`                       | Stop immediately                                               |
+| `make convert-vj-stop-next`                  | Finish **current** file, then stop                             |
 | `make convert-vj-restart-next`               | Stop after current file, wait, then **start** (reload scripts) |
 
-| Folder                                                                               | Role                    |
-| ------------------------------------------------------------------------------------ | ----------------------- |
-| `/Volumes/Elephant/VJ/Convert_these_media_files` | Inbox (drop files here) |
-| `/Volumes/Elephant/VJ/Converted_media_files`     | VJ-ready output (one **subfolder per movie** / clip group)         |
-| `/Volumes/Elephant/VJ/Converted_source_files`    | Originals after success |
+| Folder                                                                                    | Role                                                       |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `/Users/dysell/Library/Mobile Documents/com~apple~CloudDocs/VJ/Convert_these_media_files` | Inbox (drop files here)                                    |
+| `/Users/dysell/Library/Mobile Documents/com~apple~CloudDocs/VJ/Converted_media_files`     | VJ-ready output (one **subfolder per movie** / clip group) |
+| `/Users/dysell/Library/Mobile Documents/com~apple~CloudDocs/VJ/Converted_source_files`    | Originals after success                                    |
 
 - **Log:** `~/.cache/yt-dlp/convert-vj.log`
 - **State:** `~/.cache/yt-dlp/convert-vj.{pid,state}`
@@ -53,14 +53,14 @@ Safe to re-run; skips when a valid output already exists (checks the movie subfo
 
 ## Split a video or a folder into clips (default 55 seconds)
 
-| Command                                                    | Action                                                              |
-| ---------------------------------------------------------- | ------------------------------------------------------------------- |
-| `make convert-vj-splits` or `make convert-vj-splits-start` | Ask for a file or folder, then split into ~55s clips                |
-| `make convert-vj-splits-10s`                               | Same, with ~10s clips                                               |
-| `make convert-vj-splits-20s`                               | Same, with ~20s clips                                               |
+| Command                                                    | Action                                                             |
+| ---------------------------------------------------------- | ------------------------------------------------------------------ |
+| `make convert-vj-splits` or `make convert-vj-splits-start` | Ask for a file or folder, then split into ~55s clips               |
+| `make convert-vj-splits-10s`                               | Same, with ~10s clips                                              |
+| `make convert-vj-splits-20s`                               | Same, with ~20s clips                                              |
 | `make convert-vj-splits-status`                            | Running? progress %, current clip, source, output folder, log tail |
-| `make convert-vj-splits-stop`                              | Stop immediately (keeps finished clips, drops the one in progress)  |
-| `make convert-vj-splits-stop-next`                         | Finish the **current** clip, then stop                              |
+| `make convert-vj-splits-stop`                              | Stop immediately (keeps finished clips, drops the one in progress) |
+| `make convert-vj-splits-stop-next`                         | Finish the **current** clip, then stop                             |
 
 Any whole number of seconds works the same way: `make convert-vj-splits-30s` is ~30s clips. From 1 to 86400.
 

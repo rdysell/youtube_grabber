@@ -4,24 +4,24 @@ Same end result as [vj_download_instructions.md](./vj_download_instructions.md):
 
 ## Folders (Elephant — local disk, not iCloud)
 
-| Folder | Role |
-|--------|------|
-| `/Volumes/Elephant/VJ/Convert_these_media_files` | **Inbox** — drop videos here (subfolders OK) |
-| `/Volumes/Elephant/VJ/Converted_media_files` | **Output** — VJ-ready MP4s in **subfolders** (one folder per movie / clip group) |
-| `/Volumes/Elephant/VJ/Converted_source_files` | **Archive** — original file after successful convert (flat) |
+| Folder                                                                                    | Role                                                                             |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `/Users/dysell/Library/Mobile Documents/com~apple~CloudDocs/VJ/Convert_these_media_files` | **Inbox** — drop videos here (subfolders OK)                                     |
+| `/Users/dysell/Library/Mobile Documents/com~apple~CloudDocs/VJ/Converted_media_files`     | **Output** — VJ-ready MP4s in **subfolders** (one folder per movie / clip group) |
+| `/Users/dysell/Library/Mobile Documents/com~apple~CloudDocs/VJ/Converted_source_files`    | **Archive** — original file after successful convert (flat)                      |
 
 ## Run
 
 From the **repo root**:
 
-| Command | Job |
-|---------|-----|
-| `make convert-vj` | Run convert |
-| `make convert-vj-status` | Running? progress %, current file, log tail |
-| `make convert-vj-stop` | Stop immediately |
-| `make convert-vj-stop-next` | Finish current file, then stop |
+| Command                        | Job                                                                    |
+| ------------------------------ | ---------------------------------------------------------------------- |
+| `make convert-vj`              | Run convert                                                            |
+| `make convert-vj-status`       | Running? progress %, current file, log tail                            |
+| `make convert-vj-stop`         | Stop immediately                                                       |
+| `make convert-vj-stop-next`    | Finish current file, then stop                                         |
 | `make convert-vj-restart-next` | Stop after current file, wait, then start again (use after `git pull`) |
-| `make youtube-vj` | YouTube queue (see other doc) |
+| `make youtube-vj`              | YouTube queue (see other doc)                                          |
 
 ```sh
 make convert-vj
@@ -34,7 +34,7 @@ Safe to re-run: skips work when a valid output already exists (see below).
 ## What the script does
 
 1. Finds all videos under the inbox (recursive).
-2. For each file, builds an output name and writes under **Converted_media_files/**`<movie>/`**:
+2. For each file, builds an output name and writes under **Converted_media_files/**`<movie>/`\*\*:
    - `Baraka.1992.1080p.BluRay.H264.AAC-RARBG.mp4` → `Baraka_1992/Baraka_1992_1280x720_vj.mp4`
    - Split clips (e.g. in `…_clips/` or names with `_00-01-02_to_…`) → same movie folder, one VJ file per clip.
    - Title = first dot-separated segment; year = first `YYYY` in the name; dots → `_`.
